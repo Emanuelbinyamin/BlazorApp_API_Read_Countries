@@ -1,0 +1,661 @@
+﻿@page "/"
+<!-- Page directive for the game - countries -->
+<!--
+    Emanuel Binyamin only - only.
+    Comment indicating that the following content is intended for Emanuel Binyamin's use only
+-->
+
+@**************************************************************************************************@
+@**************************************************************************************************@
+@**************************************************************************************************@
+
+<title>Emanuel Binyamin API Countrys Questions</title> <!-- Title of the page -->
+<link href="css/country_table.css" rel="stylesheet" /> <!-- Link to the stylesheet -->
+<link href="css/fit_as_aboutme.css" rel="stylesheet" />
+<!--
+    Allows referencing the service class to handle country-related data
+    and the service responsible for accessing the API
+-->
+@using BlazorApp_API_Read_Countries.Model
+@using BlazorApp_API_Read_Countries.Services
+
+<!-- Injection of services -->
+@inject CountryService CountryService
+@inject IJSRuntime JSRuntime
+
+@**************************************************************************************************@
+@**************************************************************************************************@
+@**************************************************************************************************@
+
+<!--כותרות -->
+@if (!pressed_finished)
+{
+    <div class="header">Answer the questions below (@(num_question + 1) / @numberOfTables) </div>
+}
+else if (isWinner())//winner only if has at list numberOfTables-2 right.
+{
+    <div title="Nice!" class="header">Winner</div>
+}
+else//wrong-->loser
+{
+    <div title="Try again.." class="header">Losserrr!</div>
+}
+
+@*###############################################################################################################################################*@
+
+<!--מבנה-->
+<div class="row">
+    <div class="leftcolumn">
+
+        @if (countries != null && countries.Count > 0)
+        {
+            <!-- Loop to render tables for selected countries -->
+            int i = num_question;
+            <!-- Check if there are selected countries for the current table -->
+            @if (selectedCountriesLists[i] != null && selectedCountriesLists[i].Any())
+            {
+
+                @if (pressed_finished)
+                {
+                    <div class="play-again-container_2">
+
+                        <div class="button-container_2">
+                            <button class="buttonPlayAgain_2" @onclick="NextQuestion" disabled="@(i + 1 == numberOfTables)"> <b> Next Question </b> </button>
+                        </div>
+                        <div class="button-container_2">
+                            <button class="buttonPlayAgain_2" @onclick="PreviousQuestion" disabled="@(i == 0)"> <b> Previous Question </b> </button>
+                        </div>
+
+                    </div>
+                }
+
+                give_right_attribute_Q(i);
+                <!-- Header indicating the table number -->
+                <h2 class="centerIT"><span class="QuestionN">Question @(i + 1) :</span></h2>
+                <!-- Table -->
+                <table class="your-table-class @($"{tableCSS_Array[i]}")">
+                    @*class=*@
+                    <thead>
+                        <tr>
+                            <!-- Display the selected question -->
+                            @if (selectedAttributeIndexes[i] == 3 || selectedAttributeIndexes[i] == 4)
+                            {
+                                <th colspan="7">What is the <b>@th_Attribute</b>, of the country :    <img class="Flags_Png" src="@flag[i]" /></th>
+                            }
+                            else
+                            {
+                                <th colspan="7">What is the <b>@th_Attribute</b>, of ' <b>@name[i]</b> ' ?</th>
+                            }
+                        </tr>
+
+                    </thead>
+                    <tbody>
+                        <!-- Inside the foreach loop for rendering rows of selected countries -->
+                        @foreach (Country cutCountry in selectedCountriesLists[i])
+                        {
+
+                            <tr>
+                                <td>
+                                    <label class="@((cutCountry.Name == name[i] && pressed_finished) ? "green-checked-label_RIGHT" : "")">
+                                        <input type="radio" disabled="@pressed_finished" value="@(cutCountry.Name + i)" checked="@(selectedAnswers[i] == cutCountry.Name + i)" @onchange="(e) => OnClickByUser_ToAnswer(e, i,cutCountry.Name )" />
+
+                                        <!--radio: typically used when you want the user to select one option from a set of options.-->
+                                        @*
+                            onchange="(e) => OnFilterByRegionChanged(e, i)": This is an event handler that triggers when the value of the radio button changes.
+                            It calls the OnFilterByRegionChanged method with two parameters: the event e and the index i.
+                            The OnFilterByRegionChanged method likely handles the logic for updating the selected answer
+                            - when the user changes their selection.
+                            *@
+                                        <!-- Display the selected attribute based on the selected index -->
+                                        @switch (selectedAttributeIndexes[i])
+                                        {
+                                            case 0:
+                                                <img class="Flags_Png" src="@cutCountry.Flags.Png" />
+                                                break;
+                                            case 1:
+                                                @cutCountry.Translations.Ja
+                                                ;
+                                                break;
+                                            case 2:
+                                                @cutCountry.Capital
+                                                break;
+                                            case 3:
+                                                @cutCountry.Name
+                                                ;
+                                                //@cutCountry.Region;
+                                                break;
+                                            case 4:
+                                                @cutCountry.Name
+                                                ;
+                                                //@cutCountry.Subregion;
+                                                break;
+                                            case 5:
+                                                @($"{cutCountry.Population / 1000000.0:0.0}")
+                                                break;
+                                            case 6:
+                                                <img class="Flags_Png" src="@cutCountry.Flags.Png" />
+                                                break;
+                                        }
+                                    </label>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            }
+        }
+        else
+        {
+            <!-- Display a loading message if countries are not loaded yet -->
+            <p class="your-loading-class">Loading...</p>
+            <!-- Optionally add additional loading animation or content -->
+            Task.Run(() => hangman_chess_on());
+            <div class="hangman_stability">
+                <div class="hangman-container" style="transform: rotate(@rotation2); color:black;">
+                    @((MarkupString)structer_chess)
+                </div>
+            </div>
+        }
+
+    </div>
+
+    <div class="rightcolumn">
+        @if (pressed_finished)//שחקן 2
+        {
+            <div class="error-container">
+                <h3 class="error-h3">ERRORS: <span class="error-count">@(numberOfTables - countTrue)</span></h3>
+                <h3 class="good-h3">GOOD: <span class="good-count">@(countTrue)</span></h3>
+                @if ((countTrue >= numberOfTables - 2))//winner
+                {
+                    if (is_finished_adding)
+                    {
+                        is_finished_adding = false;
+                        Task.Run(() => my_msg("winnerrr!"));
+                    }
+                }
+                else//wrong-->loser
+                {
+                    if (is_finished_adding)
+                    {
+                        is_finished_adding = false;
+                        Task.Run(() => my_msg("losserr!"));
+                    }
+                }
+
+                <h4 class="message">@new_msg</h4>
+
+            </div>
+            <div class="play-again-container">
+                <div class="divtoinfotmationpage">
+                    <h2>Do you want to play again?!</h2>
+                    <br />
+                    <h2> -- <b>SURE!</b> --</h2>
+                    <button class="buttonPlayAgain" @onclick="PlayAgain">⟳ Play! ⟳</button>
+                </div>
+            </div>
+
+        }
+        @if (1 == 1)
+        {
+            @**************************************************************************************************@
+            <div class="play-again-container">
+                <div class="divtoinfotmationpage">
+                    <h2 title="Get better in knowing the answers!!">Do you want to Learn?!</h2>
+                    <h2>⇛ yes! ⇚</h2>
+                    <a class="buttonPlayAgain To_TablePage" href="/displayedTable"><b>Country's Table</b></a>
+                </div><hr />
+            </div>
+            @**************************************************************************************************@
+            int i = num_question;
+            <div class="All_actions_right">
+                @if (!pressed_finished && !last_hasSubmit)
+                {
+                    <div class="play-again-container">
+                        <div class="divtoinfotmationpage">
+                            <button class="buttonPlayAgain" @onclick="(()=> save_specific_answer(i ,cutCountry[i], name[i]))"> <b> Submit </b> </button>
+                        </div><hr />
+                    </div>
+                }
+                @if (i + 1 != numberOfTables && !pressed_finished && i != 0)
+                {
+
+                    <div class="play-again-container">
+                        <div class="divtoinfotmationpage">
+                            <button class="buttonPlayAgain" @onclick="PreviousQuestion"> <b> Previous Question </b> </button>
+                        </div><hr />
+                    </div>
+
+                }
+                else if (!pressed_finished && last_hasSubmit)
+                {
+                    <div class="play-again-container">
+                        <div class="divtoinfotmationpage">
+                            <button class="buttonPlayAgain" @onclick="Go_First_Q"> <b> Check from the beggining </b> </button>
+                            <br />
+                            <h2 class="p_checkAll_Answer">Are you sure you finished?</h2>
+                            <button class="buttonPlayAgain" style="background-color:cornflowerblue;" @onclick="checkAll_Answer"> <b> Yes, finished! </b> </button>
+                        </div><hr />
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+</div>
+
+
+<div class="footer">World countries Game!</div>
+
+<!--  סוף המבנה  -->
+@*###############################################################################################################################################*@
+
+
+
+@**************************************************************************************************@
+@*****@
+@code
+{
+    private string[] tableCSS_Array = new string[numberOfTables];
+    private bool[] rightORworng_Array = new bool[numberOfTables];
+    private string[] cutCountry = new string[numberOfTables];
+
+    // List to hold the retrieved countries
+    private List<Country> countries;
+    // Array to hold lists of selected countries for each table
+    private List<Country>[] selectedCountriesLists;
+
+    // Number of tables to display
+    private const int numberOfTables = 7;
+
+    // Array to hold questions for each table
+    private string[] tableQuestions = new string[numberOfTables];
+
+    private int[] rndOrder_Countries = new int[numberOfTables];//in beggining is : 0,1,2,...6.  , and then shuffel, to
+
+    // Array to hold the selected attribute(תכונות) indexes for each table
+    private int[] selectedAttributeIndexes = new int[numberOfTables];
+    /*
+    During the (OnInitializedAsync method),
+    each element in the selectedAttributeIndexes array is assigned a random index
+    between 0 and 6 inclusive (new Random().Next(7)),
+    representing the attributes of a country.
+
+    These indexes correspond to the attributes(Name,region..- תכונות) of a country,
+    as defined in the switch statements inside the table rendering(עיבוד) loop.
+    The selected index for each table is used to determine which attribute of a country should be displayed in the table.
+
+    For example, if selectedAttributeIndexes[i] is 0, then the country names will be displayed in the table.
+    Similarly, if it's 2, then the capitals of the countries will be displayed.
+
+    Overall, - dynamically select which attribute of a country to display in each table, allowing for variation in the displayed data across the tables.
+    */
+
+    // Constant for the number of countries per table
+    private const int countriesPerTable = 5;
+
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+
+    // Method executed when the component is initialized
+    protected override async Task OnInitializedAsync()
+    {
+        // Retrieve the list of countries asynchronously
+        countries = await CountryService.GetAllCountriesAsync();
+        // Initialize the array to hold lists of selected countries
+        selectedCountriesLists = new List<Country>[numberOfTables];
+        // Initialize the array to hold the selected attribute indexes ### for each table ###
+        selectedAttributeIndexes = new int[numberOfTables];
+
+        // reset : rightORworng_Array, rndOrder_Countries , rightORworng_Array,cutCountry, flag, name.
+        Reset_Arrays();
+
+        // Shuffle the array of questions && rndOrder_Countries
+        ShuffleArray(rndOrder_Countries);
+
+        uniqueCountries_eachTable();// Loop to select **^unique-countries, questions^** for each table
+
+    }
+
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+
+    public void Reset_Arrays()
+    {
+        for (int i = 0; i < numberOfTables; i++)
+        {
+            tableCSS_Array[i] = "";
+            rndOrder_Countries[i] = i;
+            rightORworng_Array[i] = false;
+            name[i] = "";
+            flag[i] = "";
+            cutCountry[i] = "";
+        }
+    }
+
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+
+    public void uniqueCountries_eachTable()// Loop to select **^unique-countries, questions^** for each table
+    {
+        for (int i = 0; i < numberOfTables; i++)
+        {
+            selectedAttributeIndexes[i] = rndOrder_Countries[i];
+            // Assuming there are 7 attributes for a country(count of chosen api)
+
+            // Select unique countries for the current table
+            SelectUniqueCountries(i);
+        }
+    }
+
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+
+
+    // Method to shuffle an array
+    public void ShuffleArray<T>(T[] array)
+    {
+        Random random = new Random();
+        for (int i = array.Length - 1; i > 0; i--)
+        {
+            int index = random.Next(i + 1);
+            // Swap elements
+            T temp = array[index];
+            array[index] = array[i];
+            array[i] = temp;
+        }
+    }
+
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+
+    // Method to select **^unique^** countries for a specific table
+    public void SelectUniqueCountries(int index)
+    {
+        // Initialize a random number generator
+        Random rnd = new Random();
+        // Create a copy of the original list of countries
+        List<Country> originalCountries = new List<Country>(countries);
+        // List to hold the selected countries
+        List<Country> selectedCountries = new List<Country>();
+
+        @**************************************************************************************************@
+
+        //  Loop to select 5 unique countries for this table
+        for (int i = 0; i < countriesPerTable; i++)
+        {
+            // Generate a random index
+            int randomIndex = rnd.Next(originalCountries.Count);
+            // Get the country at the random index
+            Country selectedCountry = originalCountries[randomIndex];
+            // Add the selected country to the list
+            selectedCountries.Add(selectedCountry);
+            // Remove the selected country from the original list to ensure uniqueness
+            originalCountries.RemoveAt(randomIndex);
+        }
+        @**************************************************************************************************@
+
+        // Store the list of selected countries for the specified table
+        selectedCountriesLists[index] = selectedCountries;
+
+    }
+
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+}
+@*****@
+@**************************************************************************************************@
+
+
+@code {
+
+    @**************************************************************************************************@
+    private int num_question = 0;
+
+    public async void NextQuestion()
+    {
+        num_question += 1;
+        await InvokeAsync(StateHasChanged); // Refreshes the HTML portion
+    }
+    public async void Go_First_Q()
+    {
+        last_hasSubmit = false;
+        num_question = 0;
+        await InvokeAsync(StateHasChanged); // Refreshes the HTML portion
+    }
+    public async void PreviousQuestion()
+    {
+        num_question += -1;
+        await InvokeAsync(StateHasChanged); // Refreshes the HTML portion
+    }
+    @**************************************************************************************************@
+
+    private bool pressed_finished = false;
+    private int countTrue = 0;
+    public async void checkAll_Answer()//futur use
+    {
+        for (int i = 0; i < numberOfTables; i++)
+        {
+            if (rightORworng_Array[i] == true)
+            {
+                tableCSS_Array[i] = "correct_singleQ";
+                countTrue += 1;
+            }
+
+            else
+                tableCSS_Array[i] = "wrong_singleQ";
+        }
+        pressed_finished = true;
+        num_question = 0;// he will see the ll questions, and by the right side: losser\winner..., not next\..
+        await InvokeAsync(StateHasChanged); // Refreshes the HTML portion
+    }
+    @**************************************************************************************************@
+
+
+    @**************************************************************************************************@
+
+    private string[] selectedAnswers = new string[numberOfTables];
+    // Method to handle changes in selected answers
+    private void OnClickByUser_ToAnswer(ChangeEventArgs e, int index, string country_chosen_by_user)
+    {
+        // Store the selected answer for the current question
+        selectedAnswers[index] = (e.Value.ToString());
+        cutCountry[index] = country_chosen_by_user;
+    }
+    private bool last_hasSubmit = false;
+    private async void save_specific_answer(int index, string country_chosen_by_user, string country_chosen_by_shaffel)
+    {
+
+        if (country_chosen_by_user == country_chosen_by_shaffel)
+        {
+            rightORworng_Array[index] = true;
+        }
+        else rightORworng_Array[index] = false;
+        if(index >= numberOfTables - 1)
+        {
+            last_hasSubmit = true;
+        }
+        else
+        num_question += 1;
+        await InvokeAsync(StateHasChanged); // Refreshes the HTML portion
+    }
+    private bool isWinner()
+    {
+        return countTrue >= numberOfTables - 3;
+    }
+    @**************************************************************************************************@
+
+
+    private string th_Attribute = "";
+    private string[] name = new string[numberOfTables];
+    private string[] flag = new string[numberOfTables];
+    public void give_right_attribute_Q(int i)
+    {
+        // Check if name and flag are already assigned
+        if (string.IsNullOrEmpty(name[i]) || string.IsNullOrEmpty(flag[i]))
+        {
+            Random rnd = new Random();
+            int x, z;
+
+            // Ensure x is within the bounds of selectedCountriesLists[i]
+            x = rnd.Next(selectedCountriesLists[i].Count);// name
+            // Assign values based on random indices only if they are not already assigned
+            if (string.IsNullOrEmpty(name[i]))
+            {
+                name[i] = selectedCountriesLists[i][x].Name;
+            }
+            if (string.IsNullOrEmpty(flag[i]))
+            {
+                flag[i] = selectedCountriesLists[i][x].Flags.Png;
+            }
+        }
+        switch (selectedAttributeIndexes[i])
+        {
+            case 0:
+                th_Attribute = "Flag";
+                break;
+            case 1:
+                th_Attribute = "Japanese's name";
+                break;
+            case 2:
+                th_Attribute = "Capital";
+                break;
+            case 3:
+                th_Attribute = "Name";
+                break;
+            case 4:
+                th_Attribute = "Name";
+                break;
+            case 5:
+                th_Attribute = "Population (million)";
+                break;
+            case 6:
+                th_Attribute = "Flag";
+                break;
+        }
+    }
+
+
+}
+
+
+@**************************************************************************************************@
+@**************************************************************************************************@
+@**************************************************************************************************@
+
+@code {
+    //animation
+    private string display_wined_or_lost_Word = "block";
+    private string new_msg = "";
+
+    public async void my_msg(string msg)//פעולה שמציגה אות אחרנ אות מהקלט שלה עד שיסתיים החיבור
+    {
+        for (int i = 0; i < msg.Length; i++)
+        {
+            new_msg += msg[i];
+            await InvokeAsync(StateHasChanged);
+            Thread.Sleep(250);
+        }
+        if (msg == new_msg)// animation again and again and...
+        {
+            new_msg = "";// נאפס אותו בכדי כך
+            my_msg(msg);
+        }
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private bool is_finished_adding = true;//שידע לא לעשות אני-סוף פעולות של my msg
+
+    private void PlayAgain()//טוען חדש
+    {
+        // Use JavaScript to reload the page
+        JSRuntime.InvokeVoidAsync("location.reload");//command that reloads the entire page. This will reset all the state and essentially start the page from scratch
+    }
+
+
+    @**************************************************************************************************@
+    @**************************************************************************************************@
+
+    // Animation
+    private int rotation = 0;
+    private string rotation2 = "";
+    private async void RotateQueen()
+    {
+        Thread.Sleep(900);
+        rotation += 90;
+        rotation2 = rotation + "deg";
+        await InvokeAsync(StateHasChanged); // Refreshes the HTML portion
+        RotateQueen();
+    }
+    private string structer_chess = "";
+    private int count_on = 0; // Because it does task.run a lot of times
+    public void hangman_chess_on()
+    {
+        count_on++;
+        if (count_on <= 1)
+        {
+            Task.Run(() => hangman_chess());
+            Task.Run(() => RotateQueen());
+        }
+    }
+    public async void hangman_chess()
+    {
+        // Generating the HTML structure for chess animation
+        structer_chess = "";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column' id='column10'></div>";
+        structer_chess += "        </div>";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "        </div>";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "        </div>";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "        </div>";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "        </div>";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "        </div>";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "        </div>";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "        </div>";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "        </div>";
+        structer_chess += "        <div class='hangman-row'>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "            <div class='hangman-column column'></div>";
+        structer_chess += "        </div>";
+        await InvokeAsync(StateHasChanged); // Refreshes the HTML portion
+    }
+    @**************************************************************************************************@
+}
+
+@**************************************************************************************************@
+@**************************************************************************************************@
+@**************************************************************************************************@

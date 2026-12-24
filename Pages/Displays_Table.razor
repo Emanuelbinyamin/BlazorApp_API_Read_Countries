@@ -1,0 +1,165 @@
+﻿@page "/displayedTable"
+<!-- Page directive for the TABLE of - countries -->
+<!--
+    Emanuel Binyamin only
+-->
+<title> API Countrys Table...</title>
+<link href="css/country_table.css" rel="stylesheet" />
+
+<!--ניתן יהיה לפנות למשאב זה בכל עמוד בו נרצה למחלקת  שירות זאת-->
+@using BlazorApp_API_Read_Countries.Model
+@using BlazorApp_API_Read_Countries.Services
+<!--הפנייה-->
+@inject CountryService CountryService
+@inject IJSRuntime JSRuntime
+
+
+@*We will create the table, only when the service returns information*@
+@if (countries != null && countries.Count > 0)
+{
+    <div class="filter-section">
+        <div class="filter-row">
+            <input type="text" name="name" placeholder="Filter by name" @bind="filterName" @oninput="OnFilterByNameChanged" />
+        </div>
+        <div class="filter-row">
+            <input type="number" name="population" placeholder="Population (million)" @bind="filterPopulation" @oninput="OnFilterByPopulationChanged" min="0" />
+        </div>
+
+        <div class="filter-row">
+            @foreach (var region in regions)
+            {
+                <label>
+                    <input type="radio" name="region" value="@region" checked="@(filterRegion==region)" @oninput="OnFilterByRegionChanged" />
+                    @region
+                </label>
+                <br />
+            }
+        </div>
+        <hr />
+        <div class="filter-row centerIT">
+            <span class="trash_can" onclick="@(filter_ToClean)">🗑️🔪🗑️</span>
+        </div>
+    </div>
+
+    <table class="your-table-class">
+        <thead>
+            <tr>
+                <th> Name </th>
+                <th>In Japanese</th>
+                <th> Capital </th>
+                <th> Region </th>
+                <th> SubRegion </th>
+                <th> Population (milion) </th>
+                <th> Flag </th>
+            </tr>
+        </thead>
+        <tbody>
+            @*
+        The presentation of the rows and their cells of information about each country,
+        created, in a loop that goes through the entire list of countries
+        - the feature, countries - which came from the service department.
+        *@
+            @foreach (Country cutCountry in filteredCountries)
+            //create a row for the table with columns in which the attributes of the variable cutCountry of type Country will be displayed.
+            {
+                <tr>
+                    <td>@cutCountry.Name</td>
+                    <td>@cutCountry.Translations.Ja"</td>
+                    <td>@cutCountry.Capital</td>
+                    <td>@cutCountry.Region</td>
+                    <td>@cutCountry.Subregion</td>
+                    <td>@($"{cutCountry.Population / 1000000.0:0.0}")</td>
+                    <td><img class="cutCountry_Flags_Png" src="@cutCountry.Flags.Png" /></td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="filtered-countries-info">
+        <b>@filteredCountries.Count</b> Countries in the Table
+        <hr />
+    </div>
+    @**************************************************************************************************@
+    <div class="game-page-link-container">
+        <div class="game-page-link-content">
+            <h2 title="Get better in knowing the answers!!">Wane be tested?!</h2>
+            <h2>⇛ <b>SURE!</b> ⇚</h2>
+            <a class="game-page-link" href="/">Questions!</a>
+        </div>
+        <hr />
+    </div>
+    @**************************************************************************************************@
+
+}
+@*As long as we have not received a response from the service, the user will be shown that the page has been loaded.*@
+else
+{
+    <p class="your-loading-class">Loading...</p>
+}
+
+@code {
+    private string[] regions = new string[] { "All", "Africa", "Americas", "Asia", "Europe", "Oceania" };
+    private string filterName = "";
+    private string filterRegion = "All";
+    private int filterPopulation = 0;
+    private List<Country> filteredCountries;
+    private int count_Countrys = 0;
+    public void Filter()
+    {
+        filteredCountries = new List<Country>();
+        foreach (Country country in countries)
+        {
+            if (ISFilterOk(country))
+                filteredCountries.Add(country);
+        }
+    }
+    public bool ISFilterOk(Country country)
+    {
+        if (!country.Name.ToLower().Replace(" ", "").StartsWith(filterName.ToLower().Replace(" ", "")))
+            return false;
+
+        if (country.Population < filterPopulation * 1000000)
+            return false;
+
+        if (filterRegion.ToLower() != "all" && country.Region.ToLower() != filterRegion.ToLower())
+            return false;//to make sure that "a region" that isn't in the region won't be calculated
+
+        return true;
+    }
+    /*
+    A separate operation for each of the elements
+    -of the input for filtering purposes -
+    All actions receive the same parameter : e of type ChangeEventArgs
+    and set a string conversion of the value into the appropriate filter attribute.
+    */
+    private void OnFilterByRegionChanged(ChangeEventArgs e)
+    {
+        filterRegion = e.Value.ToString();
+        Filter();
+    }
+    private void OnFilterByNameChanged(ChangeEventArgs e)
+    {
+        filterName = e.Value.ToString();
+        Filter();
+    }
+    private void OnFilterByPopulationChanged(ChangeEventArgs e)
+    {
+        filterPopulation = e.Value.ToString() != "" ? int.Parse(e.Value.ToString()) : 0;
+        Filter();
+        /*הערך של תכונת הסינון שלה הוא שלם, לכן נבצע המרה לשלם, אבל,
+             רק אם יש ערך שם*/
+    }
+    public void filter_ToClean()
+    {
+        filterName = "";
+        filterRegion = "All";
+        filterPopulation = 0;
+        Filter();
+    }
+    private List<Country> countries;
+    protected override async Task OnInitializedAsync()
+    {
+        countries = await CountryService.GetAllCountriesAsync();
+        filteredCountries = countries;
+    }
+}

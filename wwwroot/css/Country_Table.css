@@ -1,0 +1,287 @@
+﻿/* Base styles for the entire page */
+body {
+    font-family: 'Arial', sans-serif; /* Set font family */
+    margin: 0; /* Remove default margin */
+    background-color: #1e0909 /* Set a dark background color */
+}
+
+/* Centering utility class */
+.centered {
+    display: flex; /* Use flexbox for layout */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+    height: 100vh; /* Full viewport height */
+}
+
+.centerIT {
+    text-align: center; /* Center text */
+}
+
+/* Table styles */
+table {
+    width: 70%; /* Set table width */
+    margin: 20px auto; /* Center-align the table */
+    border-collapse: collapse; /* Collapse border spacing */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Add shadow effect */
+    background-color: #fff; /* Set background color */
+}
+
+/* Table header styles */
+thead {
+    background-color: #3498db; /* Set header background color */
+    color: #fff; /* Set header text color */
+    position:sticky;
+    top:0;
+}
+
+/* Table header cell and data cell styles */
+th, td {
+    padding: 10px; /* Set cell padding */
+    text-align: left; /* Align text to the left */
+    border-bottom: 1px solid #ddd; /* Add bottom border */
+}
+
+/* Hover effect on table rows */
+tbody tr:hover {
+    background-color: #f5f5f5; /* Change background color on hover */
+}
+
+/* Paragraph styles */
+p {
+    text-align: center; /* Center-align text */
+    font-size: 18px; /* Set font size */
+    margin-top: 50px; /* Add top margin */
+}
+
+/* Loading message styles */
+.loading {
+    text-align: center; /* Center-align text */
+    font-size: 24px; /* Set font size */
+    margin-top: 50px; /* Add top margin */
+    color: #3498db; /* Set text color */
+}
+
+/* Custom table class */
+.your-table-class {
+    /* Add your custom table styles here */
+    border: 2px solid #3498db; /* Set border/
+    border-radius: 5px; /* Add border radius */
+}
+.correct_singleQ {
+    border: 2px solid #1dff00;
+}
+.wrong_singleQ {
+    border: 2px solid #ff2500;
+}
+
+/* Custom loading message class */
+.your-loading-class {
+    /* Add your custom loading styles here */
+    color: #dc2896; /* Set text color */
+    font-size: 24px; /* Set font size */
+    text-align: center; /* Center-align text */
+    margin-top: 50px; /* Add top margin */
+}
+
+/*###########################################################################################################################*/
+
+.trash_can {
+    cursor: pointer; /* Set cursor to pointer */
+}
+
+/* Custom cursor class */
+.cursor {
+    cursor: no-drop; /* Set cursor to no-drop */
+}
+
+/* Custom auto-margin class */
+.auto_margin {
+    position: fixed; /* Set position to fixed */
+    top: 40%; /* Set top position */
+    right: 6%; /* Set right position */
+}
+
+/* Custom flag image class */
+.Flags_Png {
+    width: 60px; /* Set width */
+    height: 40px; /* Set height */
+}
+
+/* Custom question class */
+.QuestionN {
+    background-color: ghostwhite; /* Set background color */
+    color: black; /* Set text color */
+    padding: 10px; /* Set padding */
+}
+
+/* Custom cut country flag image class */
+.cutCountry_Flags_Png {
+    width: 65px; /* Set width */
+    height: 50px; /* Set height */
+}
+
+/* Filter section styles */
+.filter-section {
+    position: fixed; /* Set position to fixed */
+    top: 50px; /* Set top position */
+    left: 7%; /* Set left position */
+    transform: translateX(-50%); /* Center horizontally */
+    background-color: #F2F2F2; /* Set background color */
+    padding: 10px; /* Set padding */
+    border-radius: 10px; /* Add border radius */
+    z-index: 999; /* Ensure it's above other content */
+}
+
+/*###########################################################################################################################*/
+
+/* Filter row styles */
+.filter-row {
+    margin-bottom: 10px; /* Add bottom margin */
+}
+    
+    .filter-row input[type="text"],
+    .filter-row input[type="number"],
+    .filter-row span {
+        font-size: 16px; /* Set font size */
+        color: #006400; /* Set text color */
+    }
+
+    .filter-row label {
+        margin-top: 1%; /* Add top margin */
+        text-align: left; /* Align label text to the left */
+        display: inline-block; /* Ensure labels are displayed inline */
+        width: 100%; /* Ensure labels take full width */
+    }
+
+    .filter-row p {
+        font-size: 25px; /* Set font size */
+        margin-bottom: 10px; /* Add bottom margin */
+    }
+
+/*###########################################################################################################################*/
+
+/* Information link styles */
+.information-link {
+    display: inline-block; /* Display as inline-block */
+    background-color: #4c74af; /* Set background color */
+    color: white; /* Set text color */
+    padding: 15px 30px; /* Set padding */
+    border-radius: 5px; /* Add border radius */
+    text-decoration: none; /* Remove underline */
+}
+
+/* Filtered countries info styles */
+.filtered-countries-info {
+    position: fixed; /* Set position to fixed */
+    bottom: 70px; /* Set bottom position */
+    left: 7.5%; /* Set left position */
+    transform: translateX(-50%); /* Center horizontally */
+    background-color: #F2F2F2; /* Set background color */
+    padding: 5px; /* Set padding */
+    border-radius: 10px; /* Add border radius */
+}
+
+    .filtered-countries-info b {
+        font-size: 15px; /* Set font size */
+    }
+
+/*###########################################################################################################################*/
+
+/* Game page link container styles */
+/* Game page link container styles */
+.game-page-link-container {
+    position: fixed; /* Set position to fixed */
+    top: 60px; /* Set top position */
+    right: 20px; /* Set right position */
+    text-align: center; /* Center-align text */
+    z-index: 999; /* Ensure it's above other content */
+}
+
+.game-page-link-content {
+    background-color: #F2F2F2; /* Set background color */
+    padding: 10px; /* Set padding */
+    border-radius: 10px; /* Add border radius */
+    display: inline-block; /* Display as inline-block */
+    transition: transform 0.4s ease; /* Add transition for smooth transform */
+}
+
+    .game-page-link-content:hover {
+        transform: translateY(-6.5px); /* Move up by 6.5px on hover */
+    }
+
+        .game-page-link-content:hover .game-page-link {
+            transform: translateY(0); /* Move down to original position */
+        }
+
+    .game-page-link-content h2 {
+        font-size: 19px; /* Set font size */
+        color: #0f033c; /* Set text color */
+    }
+
+.game-page-link {
+    display: inline-block; /* Display as inline-block */
+    padding: 10px 20px; /* Set padding */
+    background-color: #09e847; /* Set background color */
+    color: white; /* Set text color */
+    text-decoration: none; /* Remove underline */
+    border-radius: 5px; /* Add border radius */
+    transition: transform 0.4s ease, color 0.4s ease, background-color 0.4s ease; /* Add transition for smooth transform and hover effect */
+}
+
+    .game-page-link:hover {
+        color: black; /* Change text color on hover */
+        background-color: #0bba3b; /* Change background color on hover */
+    }
+
+    /*###########################################################################################################################*/
+    .error-container {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        padding: 5px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        width: 50%;
+        margin: auto;
+    }
+
+.error-h3 {
+    color: #d9534f;
+    margin-bottom: 10px;
+}
+
+.good-h3 {
+    color: #5cb85c;
+}
+
+.error-count, .good-count {
+    font-weight: bold;
+}
+
+.message {
+    color: #333;
+    margin-top: 20px;
+}
+
+/*###########################################################################################################################*/
+
+.green-checked-label_RIGHT {
+    background-color: #bee386;
+}
+
+.check_specific_answer {
+    padding: 8px 16px; /* Adjust padding to make the button smaller or larger */
+    font-size: 14px; /* Adjust font size as needed */
+    background-color: #4CAF50; /* Green background */
+    color: white; /* White text color */
+    border: none; /* No border */
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer; /* Cursor style */
+    margin: 10px; /* Margin of 10 pixels */
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+    .check_specific_answer:hover {
+        background-color: #45a049; /* Darker green on hover */
+    }
+
+/*###########################################################################################################################*/

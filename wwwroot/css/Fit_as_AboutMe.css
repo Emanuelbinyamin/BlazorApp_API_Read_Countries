@@ -1,0 +1,227 @@
+﻿/* Resets default padding, margin, and box-sizing for all elements */
+* {
+    padding: 0; /* sets padding to 0 for all elements */
+    margin: 0; /* sets margin to 0 for all elements */
+    box-sizing: border-box; /* includes padding and border in the element's total width and height */
+}
+
+/* Sets dimensions for images */
+.img {
+    width: 300px; /* sets width of images to 300 pixels */
+    height: 300px; /* sets height of images to 300 pixels */
+}
+
+/* Styles for header section */
+.header {
+    display: block; /* sets the display property to block */
+    padding: 20px; /* sets padding to 20 pixels */
+    text-align: center; /* aligns text to the center */
+    background-color: black; /* sets background color to black */
+    font-size: 40px; /* sets font size to 50 pixels */
+}
+
+/* Styles for both header and footer sections */
+.footer, .header {
+    background-color: black; /* sets background color to black for both header and footer */
+    color: white; /* sets text color to white for both header and footer */
+}
+
+/* Styles for footer section */
+.footer {
+    padding: 20px; /* sets padding to 20 pixels */
+    text-align: center; /* aligns text to the center */
+    font-size: 30px; /* sets font size to 30 pixels */
+}
+
+/* Styles for paragraph elements */
+p {
+    color: black; /* sets text color to black */
+    font-family: 'Helvetica', sans-serif; /* sets font family */
+}
+
+/* Styles for rows */
+.row {
+    display: table; /* sets display property to table */
+    font-size: 16pt; /* sets font size to 16 points */
+    font-family: 'Times New Roman', Times, serif; /* sets font family */
+    text-align: center; /* aligns text to the center */
+}
+
+/* Styles for left column */
+.leftcolumn {
+    float: left; /* floats the element to the left */
+    width: 1000px; /* sets width to 1000 pixels */
+    padding: 20px; /* sets padding to 20 pixels */
+    background-color: #b697cc; /* sets background color */
+    height: 550px; /* sets height to 550 pixels */
+}
+
+/* Styles for right column */
+.rightcolumn {
+    float: left; /* floats the element to the left */
+    width: 519px; /* sets width to 519 pixels */
+    padding: 20px; /* sets padding to 20 pixels */
+    background-color: #808080; /* sets background color */
+    height: 550px; /* sets height to 550 pixels */
+}
+
+/* Styles for a specific div */
+.divtoinfotmationpage {
+    margin-top: 20px; /* sets top margin to 20 pixels */
+    background-color: #F2F2F2; /* sets background color */
+    padding: 10px; /* sets padding to 10 pixels */
+    border-radius: 10px; /* sets border radius to 10 pixels */
+    text-align: center; /* aligns text to the center */
+    display: inline-block; /* sets display property to inline-block */
+}
+
+    /* Styles for paragraphs within a specific div */
+    .divtoinfotmationpage p {
+        font-size: 25px; /* sets font size to 25 pixels */
+        margin-bottom: 10px; /* sets bottom margin to 10 pixels */
+    }
+
+/* Styles for a link within a specific div */
+.thelinktoinformationpage {
+    display: inline-block; /* sets display property to inline-block */
+    background-color: #4c74af; /* sets background color */
+    color: white; /* sets text color to white */
+    padding: 15px 30px; /* sets padding */
+    border-radius: 5px; /* sets border radius to 5 pixels */
+    text-decoration: none; /* removes underline from link */
+}
+
+/*******************************************************************************************/
+/*******************************************************************************************/
+/*******************************************************************************************/
+
+/* Styles for play-again container */
+.play-again-container {
+    text-align: center; /* aligns text to the center */
+    margin-top: 20px; /* sets top margin to 20 pixels */
+}
+.play-again-container_2 {
+    display: flex; /* or display: grid; */
+    justify-content: space-between; /* or any other value based on your layout requirements */
+    align-items: center; /* or any other value based on your layout requirements */
+   
+}
+
+.button-container {
+    margin-right: 10px; /* Adjust margin as needed */
+    background-color: #4c74af;
+}
+/* Styles for a different div */
+.divtoinfotmationpage {
+    background-color: #f1f1f1; /* sets background color */
+    padding: 30px; /* sets padding to 30 pixels */
+    border: 1px solid #ccc; /* sets border */
+    border-radius: 4px; /* sets border radius to 4 pixels */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* adds box shadow */
+    max-width: 500px; /* sets maximum width to 500 pixels */
+    margin: 0 auto; /* centers the element horizontally */
+}
+
+/* Styles for question within play-again container */
+h2 .QuestionN {
+    font-size: 18pt; /* sets font size to 18 points */
+    margin-bottom: 10px; /* sets bottom margin to 10 pixels */
+}
+
+/* Styles for play-again button */
+.play-again-container h2 {
+    font-size: 15pt; /* sets font size to 15 points */
+    margin-bottom: 10px; /* sets bottom margin to 10 pixels */
+    color: black; /* sets text color to blue */
+}
+
+/* Styles for play-again button */
+.buttonPlayAgain {
+    padding: 10px 20px; /* sets padding */
+    border: none; /* removes border */
+    border-radius: 4px; /* sets border radius to 4 pixels */
+    cursor: pointer; /* changes cursor to pointer */
+    font-size: 17px; /* sets font size to 17 pixels */
+    transition: background-color 0.3s; /* adds transition effect for background color */
+    background-color: #09e847; /* sets background color */
+    color: white; /* sets text color to white */
+    text-decoration: none; /* removes underline */
+}
+    .buttonPlayAgain_2:disabled {
+        cursor: no-drop;
+    }
+.buttonPlayAgain_2 {
+    padding: 10px 20px; /* sets padding */
+    border: none; /* removes border */
+    border-radius: 4px; /* sets border radius to 4 pixels */
+    cursor: pointer; /* changes cursor to pointer */
+    font-size: 17px; /* sets font size to 17 pixels */
+    transition: background-color 0.3s; /* adds transition effect for background color */
+    background-color: #4591c0; /* sets background color */
+    color: white; /* sets text color to white */
+    text-decoration: none; /* removes underline */
+}
+/* Styles for redirect button to table page */
+.To_TablePage {
+    background-color: aqua; /* sets background color */
+    color: black; /* sets text color to black */
+    border: 2px solid black; /* sets border */
+}
+
+/* Hover styles for play-again button */
+.buttonPlayAgain:hover {
+    background-color: #45a049; /* changes background color on hover */
+}
+
+/* Styles for horizontal rule */
+hr {
+    margin: auto; /* centers the element horizontally */
+    margin-top: 8px; /* sets top margin to 8 pixels */
+    width: 70%; /* sets width to 70% */
+    height: 3pt; /* sets height to 3 pixels */
+    background-color: black; /* sets background color */
+}
+/*******************************************************************************************/
+/*******************************************************************************************/
+/*******************************************************************************************/
+
+/* Styles for hangman container */
+.hangman-container {
+    display: flex; /* sets display property to flex */
+    flex-direction: column; /* sets flex direction to column */
+    align-items: center; /* aligns items to the center horizontally */
+    cursor: pointer; /* changes cursor to pointer */
+    transition: transform 0.5s ease-in-out; /* adds transition effect for transform property */
+}
+
+/* Styles for hangman row */
+.hangman-row {
+    display: flex; /* sets display property to flex */
+}
+
+/* Styles for hangman column */
+.hangman-column {
+    width: 20px; /* sets width to 20 pixels */
+    height: 20px; /* sets height to 20 pixels */
+    background-color: darkblue; /* sets background color */
+    margin: 1px; /* sets margin */
+}
+
+/* Styles for a different column */
+.column {
+    background-color: darkblue; /* sets background color */
+}
+
+/* Styles for hangman stability */
+.hangman_stability {
+    margin: auto; /* centers the element horizontally */
+    text-align: center; /* aligns text to the center */
+    max-width: 30%; /* sets maximum width to 30% */
+    max-height: 40%; /* sets maximum height to 40% */
+}
+
+/*******************************************************************************************/
+/*******************************************************************************************/
+/*******************************************************************************************/
+
+
